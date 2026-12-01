@@ -1,0 +1,9 @@
+node_modules/
+dist/
+*.tsbuildinfo
+*.blend1
+*.blend2
+*.blend3
+assets/blender-build.log
+.DS_Store
+Thumbs.db

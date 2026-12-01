@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="th">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#071b20" />
+    <meta name="description" content="A cinematic 3D capsule gacha prototype." />
+    <title>Capsule Club — ดวงดาวในแคปซูล</title>
+  </head>
+  <body>
+    <img class="scene-backdrop" src="/images/capsule-club-night.png" alt="" aria-hidden="true" />
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+    <div class="grain"></div>
+    <canvas id="scene" aria-label="ตู้กาชาปองสามมิติ"></canvas>
+
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Capsule Club หน้าแรก"><span class="brand-mark">✳</span><span>CAPSULE <b>CLUB</b></span></a>
+      <nav class="machine-picker" id="machine-picker" aria-label="เลือกตู้กาชาปอง">
+        <span class="machine-picker-label">เลือกตู้</span>
+        <button type="button" class="machine-option is-active" data-machine="sakura" aria-pressed="true"><span>🐉</span><span>12 Zodiac</span></button>
+        <button type="button" class="machine-option" data-machine="rocket" aria-pressed="false"><span>🚀</span><span>21 Parallel World</span></button>
+        <button type="button" class="machine-option" data-machine="lantern" aria-pressed="false"><span>🏮</span><span>13KingDom</span></button>
+        <button type="button" class="machine-option" data-machine="crystal" aria-pressed="false"><span>✧</span><span>20 Cosmic</span></button>
+      </nav>
+      <div class="top-actions">
+        <button class="sound-toggle" id="sound-toggle" type="button" aria-pressed="true"><span class="sound-icon">♫</span><span>เสียง</span><span class="toggle-track"><i></i></span></button>
+        <span class="top-divider"></span>
+        <button class="collection-trigger" id="collection-trigger" type="button" aria-controls="collection-panel" aria-expanded="false"><span class="collection-icon">◇</span><span>คลังสะสม</span><span class="collection-count" id="collection-count">00</span></button>
+      </div>
+    </header>
+
+    <main class="app-shell">
+      <section class="stage-copy" aria-live="polite">
+        <p class="serif-kicker" id="stage-kicker">12 ZODIAC · CAPSULE SERIES</p>
+        <h1 id="stage-title">คืนนี้จะได้<br /><em>อะไรในแคปซูล?</em></h1>
+        <p class="stage-subtitle" id="stage-subtitle">หมุนตู้ แล้วปล่อยให้ดวงดาวเลือกให้คุณ</p>
+      </section>
+
+      <aside class="rarity-panel" aria-label="ระดับความหายากและโอกาสสุ่ม">
+        <button class="panel-toggle" id="rarity-toggle" type="button" aria-expanded="true" aria-controls="rarity-content"><span>ระดับความหายาก</span><span class="panel-chevron" aria-hidden="true">−</span></button>
+        <div id="rarity-content">
+        <p class="panel-label">ระดับ <span>โอกาส</span></p>
+        <div class="rarity-row" style="--rarity:#ffd929"><span class="rarity-orbit">✧</span><b>Legendary</b><span></span><small>2.00%</small></div>
+        <div class="rarity-row" style="--rarity:#bd5cff"><span class="rarity-orbit">✧</span><b>Epic</b><span></span><small>5.00%</small></div>
+        <div class="rarity-row" style="--rarity:#55a7ff"><span class="rarity-orbit">✧</span><b>Rare</b><span></span><small>13.00%</small></div>
+        <div class="rarity-row" style="--rarity:#39e88c"><span class="rarity-orbit">✧</span><b>Uncommon</b><span></span><small>25.00%</small></div>
+        <div class="rarity-row" style="--rarity:#8994a5"><span class="rarity-orbit">✧</span><b>Common</b><span></span><small>55.00%</small></div>
+        <p class="odds-note">โอกาสสุ่มรวม 100% · เดโมจำลอง</p>
+        <button class="catalog-trigger" id="catalog-trigger" type="button"><span aria-hidden="true">✧</span><span>ดูไอเท็มในตู้ทั้งหมด</span><span aria-hidden="true">›</span></button>
+        </div>
+      </aside>
+
+      <button class="collection-scrim" id="collection-scrim" type="button" aria-label="ปิดคลังของคุณ" tabindex="-1"></button>
+      <aside class="prize-rail" id="collection-panel" aria-label="ไอเท็มที่ได้รับล่าสุด" aria-hidden="true">
+        <div class="rail-heading">
+          <button class="rail-toggle" id="rail-toggle" type="button" aria-expanded="true" aria-controls="prize-list"><span>ไอเทมที่ได้รับ</span><span class="rail-count" id="rail-count">0 ชิ้น</span></button>
+          <button class="collection-close" id="collection-close" type="button" aria-label="ปิดคลังของคุณ">×</button>
+        </div>
+        <div class="prize-list" id="prize-list"><div class="empty-prizes"><span>✧</span><p>รางวัลชิ้นแรก<br />รอคุณอยู่</p></div></div>
+      </aside>
+
+      <section class="action-dock" aria-label="สุ่มกาชาปอง">
+        <div class="dock-copy"><span class="dock-led"></span><span id="dock-status">พร้อมหมุน</span><span class="dock-separator">·</span><span>1 ครั้ง</span></div>
+        <div class="dock-actions">
+          <button class="pull-button primary" id="pull-one" type="button"><span class="button-star">✦</span><span>สุ่ม 1 ครั้ง</span><kbd>↵</kbd></button>
+          <button class="pull-button secondary" id="pull-ten" type="button"><span>สุ่ม 10 ครั้ง</span><span class="ten-mark">×10</span></button>
+        </div>
+        <p class="dock-hint">เสียงและภาพเริ่มเมื่อกดหมุน · กด <kbd>ESC</kbd> เพื่อข้ามฉาก</p>
+      </section>
+    </main>
+
+    <div class="vignette"></div>
+    <div class="scene-flash" id="scene-flash"></div>
+    <div class="capsule-card-preview" id="capsule-card-preview" aria-hidden="true"><img alt="" /></div>
+    <div class="cosmic-card-burst" id="cosmic-card-burst" aria-hidden="true"></div>
+    <section class="reveal-overlay" id="reveal-overlay" aria-hidden="true">
+      <div class="reveal-backdrop"></div>
+      <div class="reveal-content">
+        <button class="reveal-dismiss" id="reveal-dismiss" type="button" aria-label="ปิดหน้าผลรางวัล">×</button>
+        <div class="reveal-heading">
+          <p class="reveal-eyebrow" id="reveal-eyebrow">THE CAPSULE OPENS</p>
+          <h2 id="reveal-title">ดวงดาวเลือกคุณแล้ว</h2>
+        </div>
+        <div class="reveal-cards" id="reveal-cards"></div>
+        <button class="reveal-close" id="reveal-close" type="button">รับรางวัล <span>↗</span></button>
+      </div>
+    </section>
+    <dialog id="catalog" class="catalog-dialog" aria-labelledby="catalog-title">
+      <div class="catalog-header"><div><p>12 ZODIAC · SERIES 01</p><h2 id="catalog-title">Items in Gachapon</h2></div><button id="catalog-close" type="button" aria-label="ปิดรายการไอเท็ม">×</button></div>
+      <p class="catalog-intro">12 zodiac collectibles · Drop rates are by rarity tier</p>
+      <div class="catalog-layout"><div id="catalog-list" class="catalog-list"></div></div>
+    </dialog>
+    <div class="toast" id="toast" role="status"></div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
